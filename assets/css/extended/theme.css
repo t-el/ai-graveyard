@@ -1,0 +1,31 @@
+/* AI Graveyard & Oracle: gothic tombstone meets oracle. Charcoal night, bone text, oxblood + verdigris accents. */
+:root{
+  --theme:#f4efe6;--entry:#fbf8f2;--primary:#211a1f;--secondary:#6a5f66;
+  --tertiary:#e9e1d6;--content:#2a2227;--code-block-bg:#1a161c;--code-bg:#ece4d8;--border:#ddd3c6;
+  --gy-blood:#8e1b2c;--gy-oracle:#2f7a6c;
+}
+:root[data-theme="dark"]{
+  --theme:#121014;--entry:#1b181e;--primary:#ede4d3;--secondary:#a39aa3;
+  --tertiary:#262229;--content:#e2d9ca;--code-block-bg:#0f0d11;--code-bg:#262229;--border:#332d35;
+  --gy-blood:#c0485a;--gy-oracle:#7eb6aa;
+}
+body{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;font-size:19px}
+.post-content{font-size:1.05rem;line-height:1.7}
+.logo a,.post-title,.entry-header h2,.post-content h2,.post-content h3,#menu{font-family:"Cinzel","Cormorant SC",Georgia,serif;letter-spacing:.03em}
+.logo a{color:var(--gy-blood)}
+.post-content a{color:var(--gy-oracle);box-shadow:0 1px 0 var(--gy-oracle)}
+#menu a:hover,#menu .active{color:var(--gy-blood)}
+.post-content h2{border-bottom:1px solid var(--border);padding-bottom:.3rem}
+.post-content h2::before{content:"† ";color:var(--gy-blood)}
+.post-content blockquote{border-inline-start:3px solid var(--gy-blood);background:var(--tertiary);padding:.7rem 1rem;font-style:italic;border-radius:4px}
+.post-content table{font-family:system-ui,sans-serif;font-size:.85rem}
+.gy-board table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;margin:1rem 0 2rem}
+.gy-board th,.gy-board td{border-bottom:1px solid var(--border);padding:.45rem .5rem;text-align:left;vertical-align:top}
+.gy-board th{color:var(--secondary);font-weight:600;text-transform:uppercase;font-size:.72rem;letter-spacing:.06em}
+.gy-board .num{text-align:right;font-variant-numeric:tabular-nums}
+.gy-v{display:inline-block;padding:.05rem .45rem;border-radius:999px;font-size:.75rem;border:1px solid var(--border);white-space:nowrap}
+.gy-v-nailed-it{color:#2f7a6c;border-color:#2f7a6c}.gy-v-mostly-right{color:#4f8a5b;border-color:#4f8a5b}
+.gy-v-too-early{color:#a77a1f;border-color:#a77a1f}.gy-v-half-right{color:#8a7a3a;border-color:#8a7a3a}
+.gy-v-missed{color:#b04a3a;border-color:#b04a3a}.gy-v-dead-on-arrival{color:#8e1b2c;border-color:#8e1b2c}
+:root[data-theme="dark"] .gy-v-nailed-it{color:#7eb6aa;border-color:#7eb6aa}
+.gy-note{color:var(--secondary);font-size:.85rem}

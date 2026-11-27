@@ -1,0 +1,135 @@
+# ─────────────────────────────────────────────────────────────
+#  AI Graveyard & Oracle — Hugo config
+#  Rename the site: change `title` + params.brand below.
+#  baseURL is overridden in CI by actions/configure-pages output.
+# ─────────────────────────────────────────────────────────────
+baseURL = "https://t-el.github.io/ai-graveyard/"
+title = "AI Graveyard & Oracle"
+theme = "PaperMod"
+locale = "en-US"
+defaultContentLanguage = "en"
+timeZone = "Africa/Casablanca"
+enableRobotsTXT = true
+enableGitInfo = false
+buildDrafts = false
+buildFuture = false
+summaryLength = 40
+copyright = "© AI Graveyard & Oracle · We grade claims, not people"
+
+[pagination]
+  pagerSize = 10
+
+[minify]
+  disableXML = true
+  minifyOutput = true
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML", "RSS"]
+  term = ["HTML", "RSS"]
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[permalinks]
+  [permalinks.page]
+    reports = "/reports/:year/:month/:day/"
+
+[sitemap]
+  changeFreq = "daily"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+[services]
+  [services.rss]
+    limit = 50
+  [services.googleAnalytics]
+    ID = ""            # e.g. "G-XXXXXXX" — leave empty to disable
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = false
+  [markup.highlight]
+    noClasses = false
+
+[params]
+  env = "production"          # enables OpenGraph / Twitter cards / schema.org in PaperMod
+  description = "One real AI claim, prediction or launch from 6–24 months ago, graded daily against what actually happened. Exact quotes, sourced outcomes, a verdict and a 0–10 score."
+  keywords = ["AI predictions graded", "AI claims fact check", "AI hype tracker", "AI forecast accuracy", "AI leaderboard", "claim chowder"]
+  author = "AI Graveyard & Oracle"
+  # Default share image for non-report pages is assets/images/cover-base.png (see README, Cover images).
+  # Reports get a generated cover automatically; override with cover.image in front matter.
+  DateFormat = "January 2, 2006"
+  defaultTheme = "dark"
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShareButtons = ["x", "linkedin", "reddit", "whatsapp", "telegram"]
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  ShowRssButtonInSectionTermList = true
+  disableSpecial1stPost = false
+  mainSections = ["reports"]
+
+  [params.homeInfoParams]
+    Title = "AI Graveyard & Oracle"
+    Content = "Every day, one real AI claim from 6–24 months ago, quoted exactly, checked against what happened since, and given a verdict and a 0–10 score. Some predictions get a tombstone; some get crowned oracle. See the [Leaderboard](leaderboard/)."
+
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/index.xml"
+
+  [params.fuseOpts]
+    keys = ["title", "summary", "content"]
+
+  # Monetization: leave a field empty to hide that block completely (see README).
+  [params.monetization]
+    adsenseClient = ""
+    adsenseSlotInArticle = ""
+    newsletterAction = ""
+    newsletterProvider = ""
+    newsletterCTA = ""
+    sponsorText = ""
+    sponsorURL = ""
+    # affiliates = []   # add [[params.monetization.affiliates]] entries when you have real links
+
+[menu]
+  [[menu.main]]
+    identifier = "reports"
+    name = "Reports"
+    url = "/reports/"
+    weight = 10
+  [[menu.main]]
+    identifier = "leaderboard"
+    name = "Leaderboard"
+    url = "/leaderboard/"
+    weight = 15
+  [[menu.main]]
+    identifier = "tags"
+    name = "Tags"
+    url = "/tags/"
+    weight = 20
+  [[menu.main]]
+    identifier = "archives"
+    name = "Archive"
+    url = "/archives/"
+    weight = 30
+  [[menu.main]]
+    identifier = "search"
+    name = "Search"
+    url = "/search/"
+    weight = 40
+  [[menu.main]]
+    identifier = "advertise"
+    name = "Advertise"
+    url = "/advertise/"
+    weight = 45
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/about/"
+    weight = 50
