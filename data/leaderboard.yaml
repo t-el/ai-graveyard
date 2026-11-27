@@ -1,0 +1,12 @@
+# AI Graveyard & Oracle leaderboard. One entry per daily report, appended (newest at the bottom).
+# Rendered by layouts/leaderboard.html at /leaderboard/. See docs/report-style.md §6 for the update rule.
+entries:
+  - date: "2026-11-27"
+    report: "/reports/2026/11/27/"
+    claimant: "Dario Amodei"
+    org: "Anthropic"
+    claim: "AI writing 90% of the code in 3–6 months, and essentially all of it in 12 months"
+    said_on: "2025-03-10"
+    due_by: "2026-03-10"
+    verdict: "Too early"
+    score: 5.5
