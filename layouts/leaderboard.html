@@ -1,0 +1,52 @@
+{{- define "main" }}
+{{- $entries := site.Data.leaderboard.entries | default slice }}
+<header class="page-header"><h1>{{ .Title }}</h1>
+{{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+</header>
+<div class="post-content gy-board">
+{{ .Content }}
+
+{{- /* Aggregate per claimant (person or org) */ -}}
+{{- $names := slice }}
+{{- range $entries }}{{ $names = $names | append .claimant }}{{ end }}
+{{- $names = $names | uniq }}
+{{- $rows := slice }}
+{{- range $names }}
+  {{- $n := . }}
+  {{- $mine := where $entries "claimant" $n }}
+  {{- $sum := 0.0 }}{{ $org := "" }}{{ $last := "" }}
+  {{- range $mine }}{{ $sum = add $sum (float .score) }}{{ $org = .org }}{{ if gt .date $last }}{{ $last = .date }}{{ end }}{{ end }}
+  {{- $avg := div $sum (len $mine) }}
+  {{- $rows = $rows | append (dict "name" $n "org" $org "count" (len $mine) "avg" $avg "last" $last) }}
+{{- end }}
+
+<h2 id="standings">Standings</h2>
+{{- if $rows }}
+<table>
+<thead><tr><th>#</th><th>Claimant</th><th>Org</th><th class="num">Claims graded</th><th class="num">Avg score</th><th>Last graded</th></tr></thead>
+<tbody>
+{{- range $i, $r := sort $rows "avg" "desc" }}
+<tr><td>{{ add $i 1 }}</td><td>{{ $r.name }}</td><td>{{ $r.org }}</td><td class="num">{{ $r.count }}</td><td class="num">{{ printf "%.1f" $r.avg }}</td><td>{{ (time $r.last).Format "Jan 2, 2006" }}</td></tr>
+{{- end }}
+</tbody></table>
+{{- else }}<p class="gy-note">No claims graded yet.</p>{{ end }}
+
+<h2 id="all-grades">All grades</h2>
+{{- if $entries }}
+<table>
+<thead><tr><th>Graded</th><th>Claimant</th><th>Claim</th><th>Said</th><th>Verdict</th><th class="num">Score</th></tr></thead>
+<tbody>
+{{- range sort $entries "date" "desc" }}
+<tr>
+<td>{{ (time .date).Format "Jan 2, 2006" }}</td>
+<td>{{ .claimant }}{{ with .org }}<br><span class="gy-note">{{ . }}</span>{{ end }}</td>
+<td><a href="{{ strings.TrimPrefix "/" .report | relURL }}">{{ .claim }}</a></td>
+<td>{{ (time .said_on).Format "Jan 2006" }}</td>
+<td><span class="gy-v gy-v-{{ .verdict | urlize | lower }}">{{ .verdict }}</span></td>
+<td class="num">{{ .score }}</td>
+</tr>
+{{- end }}
+</tbody></table>
+{{- end }}
+</div>
+{{- end }}
