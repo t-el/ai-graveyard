@@ -10,3 +10,12 @@ entries:
     due_by: "2026-03-10"
     verdict: "Too early"
     score: 5.5
+  - date: "2026-11-28"
+    report: "/reports/2026/11/28/"
+    claimant: "Apple"
+    org: "Apple"
+    claim: "Delayed personal-context Siri with in-app actions would roll out 'in the coming year'"
+    said_on: "2025-03-07"
+    due_by: "2026-12-31"
+    verdict: "Mostly right"
+    score: 8
