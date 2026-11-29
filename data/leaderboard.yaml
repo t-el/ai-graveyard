@@ -19,3 +19,12 @@ entries:
     due_by: "2026-12-31"
     verdict: "Mostly right"
     score: 8
+  - date: "2026-11-29"
+    report: "/reports/2026/11/29/"
+    claimant: "Sam Altman"
+    org: "OpenAI"
+    claim: "GPT-4.5 next, then a unified GPT-5 with o3 folded in, and unlimited free GPT-5 in ChatGPT"
+    said_on: "2025-02-12"
+    due_by: "undated"
+    verdict: "Mostly right"
+    score: 7.5
